@@ -1,0 +1,29 @@
+import { Component, Input, input, computed} from '@angular/core';
+import { DUMMY_USERS } from '../dummy-users';
+
+
+@Component({
+  selector: 'app-user',
+  standalone: true,
+  imports: [],
+  templateUrl: './user.component.html',
+  styleUrl: './user.component.css'
+})
+export class UserComponent {
+
+  @Input({required: true}) avatar!: string;
+  @Input({required: true}) name!: string;
+
+  //vatar = input.required<string>();
+  //name = input.required<string>();
+
+  get imagePath() {
+    return 'assets/users/' + this.avatar;
+  }
+
+  //angular will only recompute imagePath when this.avatar changes
+  //read only, cant be changed inside the component
+  //imagePath = computed(() => 'assets/users/' + this.avatar());
+
+  onSelectUser() {}
+}
