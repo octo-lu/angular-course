@@ -1,4 +1,4 @@
-import { Component, Input, input, computed} from '@angular/core';
+import { Component, Input, input, computed, Output, EventEmitter} from '@angular/core';
 import { DUMMY_USERS } from '../dummy-users';
 
 
@@ -11,10 +11,16 @@ import { DUMMY_USERS } from '../dummy-users';
 })
 export class UserComponent {
 
+  @Input({required: true}) id!: string;
   @Input({required: true}) avatar!: string;
   @Input({required: true}) name!: string;
 
-  //vatar = input.required<string>();
+  @Output() select = new EventEmitter<string>();
+
+  //modern syntax
+  //select = output<string>();
+
+  //avatar = input.required<string>();
   //name = input.required<string>();
 
   get imagePath() {
@@ -25,5 +31,7 @@ export class UserComponent {
   //read only, cant be changed inside the component
   //imagePath = computed(() => 'assets/users/' + this.avatar());
 
-  onSelectUser() {}
+  onSelectUser() {
+    this.select.emit(this.id);
+  }
 }
